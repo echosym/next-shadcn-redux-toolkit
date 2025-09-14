@@ -3,11 +3,12 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { useAppStore, useUserStore, useThemeStore } from '@/hooks/use-stores';
+import { useAppNotifications, useUser, useAppSelector } from '@/hooks/use-redux-stores';
+import { store } from '@/store/store';
 
 export default function Home() {
-  const { addNotification } = useAppStore();
-  const { user, setUser } = useUserStore();
+  const { addNotification } = useAppNotifications();
+  const { user, setUser } = useUser();
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -49,7 +50,7 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground">
       <div className="container mx-auto px-4 py-8">
         <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold">Next.js + Shadcn + Zustand</h1>
+          <h1 className="text-3xl font-bold">Next.js + Shadcn + Redux Toolkit</h1>
           <ThemeToggle />
         </div>
 
@@ -57,7 +58,7 @@ export default function Home() {
           <div className="p-6 border rounded-lg bg-card">
             <h2 className="text-xl font-semibold mb-4">Tema Yönetimi</h2>
             <p className="text-muted-foreground mb-4">
-              Zustand ile tema durumu yönetimi. Açık, koyu ve sistem teması desteği.
+              Redux Toolkit ile tema durumu yönetimi. Açık, koyu ve sistem teması desteği.
             </p>
             <ThemeToggle />
           </div>
@@ -93,25 +94,25 @@ export default function Home() {
         </div>
 
         <div className="mt-8 p-6 border rounded-lg bg-card">
-          <h2 className="text-xl font-semibold mb-4">Zustand Store Durumu</h2>
+          <h2 className="text-xl font-semibold mb-4">Redux Store Durumu</h2>
           {isClient ? (
             <div className="grid gap-4 md:grid-cols-3">
               <div>
                 <h3 className="font-medium mb-2">App Store</h3>
                 <pre className="text-xs bg-muted p-2 rounded overflow-auto max-h-32">
-                  {JSON.stringify(useAppStore.getState(), null, 2)}
+                  {JSON.stringify(store.getState().app, null, 2)}
                 </pre>
               </div>
               <div>
                 <h3 className="font-medium mb-2">Theme Store</h3>
                 <pre className="text-xs bg-muted p-2 rounded overflow-auto max-h-32">
-                  {JSON.stringify(useThemeStore.getState(), null, 2)}
+                  {JSON.stringify(store.getState().theme, null, 2)}
                 </pre>
               </div>
               <div>
                 <h3 className="font-medium mb-2">User Store</h3>
                 <pre className="text-xs bg-muted p-2 rounded overflow-auto max-h-32">
-                  {JSON.stringify(useUserStore.getState(), null, 2)}
+                  {JSON.stringify(store.getState().user, null, 2)}
                 </pre>
               </div>
             </div>

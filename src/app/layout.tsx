@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { ReduxProvider } from "@/components/providers/redux-provider";
 import { NotificationContainer } from "@/components/notification";
 
 const geistSans = Geist({
@@ -15,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Next.js + Shadcn + Zustand",
-  description: "Modern web application with Next.js, Shadcn UI, and Zustand state management",
+  title: "Next.js + Shadcn + Redux Toolkit",
+  description: "Modern web application with Next.js, Shadcn UI, and Redux Toolkit state management",
 };
 
 export default function RootLayout({
@@ -29,10 +30,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ThemeProvider defaultTheme="system">
-          {children}
-          <NotificationContainer />
-        </ThemeProvider>
+        <ReduxProvider>
+          <ThemeProvider defaultTheme="system">
+            {children}
+            <NotificationContainer />
+          </ThemeProvider>
+        </ReduxProvider>
       </body>
     </html>
   );

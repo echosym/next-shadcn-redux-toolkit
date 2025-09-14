@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { X, CheckCircle, AlertCircle, AlertTriangle, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useAppNotifications } from '@/hooks/use-stores';
+import { useAppNotifications } from '@/hooks/use-redux-stores';
 
 interface NotificationProps {
   id: string;
@@ -83,7 +83,7 @@ function Notification({
 }
 
 export function NotificationContainer() {
-  const { notifications, remove } = useAppNotifications();
+  const { notifications, removeNotification } = useAppNotifications();
 
   if (notifications.length === 0) {
     return null;
@@ -95,7 +95,7 @@ export function NotificationContainer() {
         <Notification
           key={notification.id}
           {...notification}
-          onRemove={remove}
+          onRemove={removeNotification}
         />
       ))}
     </div>

@@ -2,7 +2,7 @@
 
 import { Moon, Sun, Monitor } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useTheme } from '@/hooks/use-stores';
+import { useTheme } from '@/hooks/use-redux-stores';
 
 export function ThemeToggle() {
   const { theme, setTheme, isHydrated } = useTheme();

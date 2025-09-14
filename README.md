@@ -1,12 +1,12 @@
-# Next.js + Shadcn UI + Zustand
+# Next.js + Shadcn UI + Redux Toolkit
 
-Modern web uygulaması için Next.js, Shadcn UI ve Zustand state yönetimi ile oluşturulmuş starter template.
+Modern web uygulaması için Next.js, Shadcn UI ve Redux Toolkit state yönetimi ile oluşturulmuş starter template.
 
 ## 🚀 Özellikler
 
 - **Next.js 15.5.3** - React framework
 - **Shadcn UI** - Modern UI component library
-- **Zustand** - Lightweight state management
+- **Redux Toolkit** - Modern Redux state management
 - **TypeScript** - Type safety
 - **Tailwind CSS** - Utility-first CSS framework
 - **Dark/Light Mode** - Tema desteği
@@ -17,10 +17,10 @@ Modern web uygulaması için Next.js, Shadcn UI ve Zustand state yönetimi ile o
 
 ```bash
 # Repository'yi klonlayın
-git clone https://github.com/echosym/next-shadcn-zustand.git
+git clone https://github.com/echosym/next-shadcn-redux-toolkit.git
 
 # Proje dizinine gidin
-cd next-shadcn-zustand
+cd next-shadcn-redux-toolkit
 
 # Bağımlılıkları yükleyin
 pnpm install
@@ -43,14 +43,17 @@ src/
 │   ├── notification.tsx   # Bildirim sistemi
 │   └── theme-toggle.tsx  # Tema değiştirici
 ├── hooks/                # Custom hook'lar
-│   └── use-stores.ts     # Store hook'ları
+│   ├── use-stores.ts     # Store hook'ları (deprecated)
+│   └── use-redux-stores.ts # Redux store hook'ları
 ├── lib/                  # Utility fonksiyonları
 │   └── utils.ts          # Yardımcı fonksiyonlar
-└── store/                # Zustand store'ları
+└── store/                # Redux Toolkit store'ları
     ├── index.ts          # Store exports
-    ├── app-store.ts      # Uygulama state'i
-    ├── theme-store.ts    # Tema state'i
-    └── user-store.ts     # Kullanıcı state'i
+    ├── store.ts          # Ana Redux store
+    ├── hooks.ts          # Typed Redux hooks
+    ├── app-slice.ts      # Uygulama state slice'ı
+    ├── theme-slice.ts    # Tema state slice'ı
+    └── user-slice.ts     # Kullanıcı state slice'ı
 ```
 
 ## 🎨 State Yönetimi
@@ -74,7 +77,7 @@ src/
 
 ### Tema Değiştirme
 ```tsx
-import { useTheme } from '@/hooks/use-stores';
+import { useTheme } from '@/hooks/use-redux-stores';
 
 function MyComponent() {
   const { theme, setTheme, toggleTheme } = useTheme();
@@ -89,7 +92,7 @@ function MyComponent() {
 
 ### Bildirim Gönderme
 ```tsx
-import { useAppNotifications } from '@/hooks/use-stores';
+import { useAppNotifications } from '@/hooks/use-redux-stores';
 
 function MyComponent() {
   const { add } = useAppNotifications();
@@ -107,7 +110,7 @@ function MyComponent() {
 
 ### Kullanıcı Yönetimi
 ```tsx
-import { useUser } from '@/hooks/use-stores';
+import { useUser } from '@/hooks/use-redux-stores';
 
 function MyComponent() {
   const { user, setUser, logout } = useUser();
@@ -156,4 +159,4 @@ MIT License - Detaylar için [LICENSE](LICENSE) dosyasına bakın.
 ## 📞 İletişim
 
 - GitHub: [@echosym](https://github.com/echosym)
-- Repository: [next-shadcn-zustand](https://github.com/echosym/next-shadcn-zustand)
+- Repository: [next-shadcn-redux-toolkit](https://github.com/echosym/next-shadcn-redux-toolkit)
